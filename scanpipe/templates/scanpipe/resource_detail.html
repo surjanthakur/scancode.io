@@ -4,22 +4,23 @@
 {% block title %}ScanCode.io: {{ project.name }} - {{ object.name }}{% endblock %}
 
 {% block extrahead %}
-  <script src="{% static 'ace-1.43.3.min.js' %}" defer></script>
-  <script src="{% static 'ace-1.43.3-ext-searchbox.min.js' %}" defer></script>
-  <script src="{% static 'js/resource_viewer.js' %}" defer></script>
+<script src="{% static 'ace-1.43.3.min.js' %}" defer></script>
+<script src="{% static 'ace-1.43.3-ext-searchbox.min.js' %}" defer></script>
+<script src="{% static 'js/resource_viewer.js' %}" defer></script>
 {% endblock %}
 
 {% block content %}
-  <div class="container is-max-widescreen">
-    {% include 'scanpipe/includes/breadcrumb_detail_view.html' with template_title="scanpipe/includes/resource_path_links.html" url_name="project_resources" %}
-    <div class="mx-5">
-      {% block partial-content %}
-        {% if request.htmx %}
-          {% include 'scanpipe/tree/resource_path_breadcrumb.html' with path=object.path %}
-        {% endif %}
-        {% include 'scanpipe/tabset/tabset.html' %}
-        {{ detected_values|json_script:"detected_values" }}
-      {% endblock %}
-    </div>
+<div class="container is-max-widescreen">
+  {% include 'scanpipe/includes/breadcrumb_detail_view.html' with
+  template_title="scanpipe/includes/resource_path_links.html" url_name="project_resources" %}
+  <div class="mx-5">
+    {% block partial-content %}
+    {% if request.htmx %}
+    {% include 'scanpipe/tree/resource_path_breadcrumb.html' with path=object.path %}
+    {% endif %}
+    {% include 'scanpipe/tabset/tabset.html' %}
+    {{ detected_values|json_script:"detected_values" }}
+    {% endblock %}
   </div>
+</div>
 {% endblock %}
